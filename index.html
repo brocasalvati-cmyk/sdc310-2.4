@@ -1,1 +1,109 @@
+<?php
+// Initialize variables to hold input values and messages
+$name = $dob = $color = $place = $nickname = "";
+$messages = [];
 
+// Check if the form has been submitted
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    
+    // 1. Validate Name
+    if (empty($_POST["name"])) {
+        $messages[] = "You didn't enter a name!";
+    } else {
+        $name = htmlspecialchars($_POST["name"]);
+        $messages[] = "The name you entered is: <strong>$name</strong>";
+    }
+
+    // 2. Validate Birthdate
+    if (empty($_POST["dob"])) {
+        $messages[] = "You didn't enter a birthdate!";
+    } else {
+        $dob = htmlspecialchars($_POST["dob"]);
+        $messages[] = "The birthdate you gave is: <strong>$dob</strong>";
+    }
+
+    // 3. Validate Favorite Color
+    if (empty($_POST["color"])) {
+        $messages[] = "You didn't enter a favorite color!";
+    } else {
+        $color = htmlspecialchars($_POST["color"]);
+        $messages[] = "You said your favorite color is: <strong>$color</strong>";
+    }
+
+    // 4. Validate Favorite Place
+    if (empty($_POST["place"])) {
+        $messages[] = "You didn't enter a favorite place!";
+    } else {
+        $place = htmlspecialchars($_POST["place"]);
+        $messages[] = "You said your favorite place is: <strong>$place</strong>";
+    }
+
+    // 5. Validate Nickname
+    if (empty($_POST["nickname"])) {
+        $messages[] = "You didn't enter a nickname!";
+    } else {
+        $nickname = htmlspecialchars($_POST["nickname"]);
+        $messages[] = "You said your nickname is: <strong>$nickname</strong>";
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Name Wk 2 Performance Assessment</title>
+    <style>
+        body { font-family: "Times New Roman", serif; font-size: 18px; }
+        .form-group { margin-bottom: 15px; }
+        label { font-weight: bold; display: inline-block; width: 250px; }
+        input[type="text"] { width: 300px; padding: 5px; }
+        .result-msg { font-weight: bold; margin-bottom: 15px; }
+        button { margin-top: 10px; padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]);?>">
+    <div class="form-group">
+        <label for="name">Enter your name:</label>
+        <input type="text" name="name" id="name" value="<?php echo $name; ?>">
+    </div>
+
+    <div class="form-group">
+        <label for="dob">Enter your birthdate:</label>
+        <input type="text" name="dob" id="dob" value="<?php echo $dob; ?>">
+    </div>
+
+    <div class="form-group">
+        <label for="color">Enter your favorite color:</label>
+        <input type="text" name="color" id="color" value="<?php echo $color; ?>">
+    </div>
+
+    <div class="form-group">
+        <label for="place">Enter your favorite place to visit:</label>
+        <input type="text" name="place" id="place" value="<?php echo $place; ?>">
+    </div>
+
+    <div class="form-group">
+        <label for="nickname">Enter your nickname:</label>
+        <input type="text" name="nickname" id="nickname" value="<?php echo $nickname; ?>">
+    </div>
+
+    <button type="submit">Submit Values</button>
+</form>
+
+<br>
+
+<div id="results">
+    <?php
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        foreach ($messages as $msg) {
+            echo "<div class='result-msg'>$msg</div>";
+        }
+    }
+    ?>
+</div>
+
+</body>
+</html>
